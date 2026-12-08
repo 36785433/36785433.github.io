@@ -1,0 +1,19 @@
+jingfan-cloudrig/
+├─ index.html
+├─ favicon.ico
+└─ assets/
+   ├─ course_lingchen.png
+   ├─ course_basic.png
+   ├─ course_driver.png
+   ├─ lingchen_cover.png
+   ├─ lingchen_front.png
+   ├─ lingchen_side.png
+   ├─ lingchen_back.png
+   ├─ bone_setup.png
+   ├─ driver_snap.png
+   ├─ weight_paint.png
+   ├─ work_lingchen.png
+   ├─ work_monster.png
+   ├─ work_character.png
+   ├─ work_animation.png
+   └─ avatar.png

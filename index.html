@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="景梵云机，Blender CloudRig 高阶绑定教程，三头八臂法身角色绑定" />
+<meta name="keywords" content="Blender,CloudRig,角色绑定,CG,三头八臂,景梵云机" />
+<meta name="robots" content="index,follow" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<link rel="icon" href="favicon.ico" type="image/x-icon" />
+<title>景梵云机｜角色绑定与 CG 艺术</title>
+<style>
+  :root {
+    --paper: #f5f1e8;
+    --paper-2: #ece6d6;
+    --ink: #252a2f;
+    --ink-soft: #4a5158;
+    --mute: #7b848c;
+    --line: #d9d2bf;
+    --dai: #2f4a5b;
+    --dai-soft: #5d7a8c;
+    --gold: #b58a47;
+    --gold-soft: #d7b27a;
+    --jade: #6f8f7c;
+    --card: rgba(255, 253, 247, 0.78);
+    --shadow: 0 10px 30px rgba(37, 42, 47, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(181, 138, 71, 0.10), transparent 26%),
+      radial-gradient(circle at 88% 12%, rgba(47, 74, 91, 0.10), transparent 28%),
+      linear-gradient(180deg, #fbf8f1 0%, #f1ebdc 100%);
+    color: var(--ink);
+    line-height: 1.7;
+    background-attachment: fixed;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(47, 74, 91, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(47, 74, 91, 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+    z-index: 0;
+  }
+
+  .page { position: relative; z-index: 1; }
+
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(251, 248, 241, 0.82);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 24px;
+  }
+  .logo-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .logo-seal {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--dai), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 1px;
+    box-shadow: var(--shadow);
+  }
+  .logo-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 2px;
+  }
+  .logo-sub {
+    font-size: 11px;
+    color: var(--mute);
+    letter-spacing: 3px;
+  }
+  nav a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+    position: relative;
+    padding-bottom: 4px;
+  }
+  nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+  nav a:hover { color: var(--dai); }
+  nav a:hover::after { width: 100%; }
+
+  .mobile-menu-btn {
+    display: none;
+    color: var(--dai);
+    font-size: 24px;
+    cursor: pointer;
+  }
+  .mobile-nav {
+    display: none;
+    border-top: 1px solid var(--line);
+    padding: 12px 24px;
+    background: rgba(251, 248, 241, 0.96);
+  }
+  .mobile-nav a {
+    display: block;
+    padding: 10px 0;
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--line);
+  }
+  .mobile-nav a:last-child { border-bottom: none; }
+
+  .section { padding: 72px 24px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-title {
+    font-size: 28px;
+    color: var(--ink);
+    text-align: center;
+    margin-bottom: 14px;
+    letter-spacing: 4px;
+  }
+  .section-title .accent {
+    color: var(--gold);
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--mute);
+    font-size: 14px;
+    letter-spacing: 6px;
+    margin-bottom: 44px;
+  }
+  .block-title {
+    font-size: 18px;
+    color: var(--dai);
+    padding-left: 12px;
+    border-left: 3px solid var(--gold);
+    margin-bottom: 18px;
+    letter-spacing: 2px;
+  }
+
+  #home {
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--dai);
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+  }
+  .hero-eyebrow .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 4px rgba(181, 138, 71, 0.14);
+  }
+  .hero h1 {
+    font-size: 44px;
+    line-height: 1.25;
+    color: var(--ink);
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--dai);
+    border-bottom: 3px solid var(--gold-soft);
+  }
+  .hero p {
+    color: var(--ink-soft);
+    font-size: 16px;
+    max-width: 520px;
+    margin-bottom: 28px;
+  }
+  .hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top:12px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 26px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    font-size: 14px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--dai), var(--dai-soft));
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(47, 74, 91, 0.25);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(47, 74, 91, 0.32); }
+  .btn-ghost {
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--dai); }
+
+  .hero-panel-wrap{
+    display:flex;
+    flex-direction:column;
+  }
+  .hero-panel {
+    position: relative;
+    aspect-ratio: 4/5;
+    border-radius: 24px;
+    background:
+      linear-gradient(160deg, rgba(47,74,91,0.18), rgba(181,138,71,0.18)),
+      var(--paper-2);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .hero-panel::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 1px dashed var(--line);
+    border-radius: 20px;
+  }
+  .hero-panel::after {
+    content: "景梵云机";
+    position: absolute;
+    right: 18px;
+    top: 18px;
+    writing-mode: vertical-rl;
+    letter-spacing: 8px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .hero-panel .silhouette {
+    position: absolute;
+    left: 50%;
+    bottom: 40px;
+    transform: translateX(-50%);
+    width: 70%;
+    height: 55%;
+    background:
+      radial-gradient(ellipse at 50% 90%, rgba(181,138,71,0.35), transparent 60%),
+      linear-gradient(180deg, var(--dai-soft), var(--dai));
+    border-radius: 50% 50% 22px 22px / 40% 40% 22px 22px;
+    opacity: 0.85;
+    filter: blur(0.4px);
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow);
+  }
+
+  .course-list-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .course-card {
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+  }
+  .course-card:hover {
+    transform: translateY(-6px);
+  }
+  .course-card-thumb {
+    aspect-ratio: 16/10;
+    background: linear-gradient(135deg, var(--paper-2), #e3dcc6);
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .course-card-thumb::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(140deg, rgba(47,74,91,0.18), transparent 45%),
+      linear-gradient(320deg, rgba(181,138,71,0.18), transparent 45%);
+  }
+  .course-card-body {
+    padding: 16px;
+  }
+  .course-tag {
+    font-size: 11px;
+    color: var(--gold);
+    border: 1px solid var(--gold-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+    letter-spacing: 1px;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+  .course-card h3 {
+    font-size: 16px;
+    color: var(--ink);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .course-card p {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+  .course-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .course-level {
+    font-size: 12px;
+    color: var(--mute);
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .portfolio-item {
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  .portfolio-item:hover { transform: translateY(-6px); }
+  .portfolio-item .thumb {
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, var(--paper-2), #e3dcc6);
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .portfolio-item .thumb::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(140deg, rgba(47,74,91,0.18), transparent 45%),
+      linear-gradient(320deg, rgba(181,138,71,0.18), transparent 45%);
+  }
+  .portfolio-item .label {
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .portfolio-item .tag {
+    font-size: 11px;
+    color: var(--gold);
+    border: 1px solid var(--gold-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+    letter-spacing: 1px;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .gallery-item {
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  .gallery-item:hover { transform: translateY(-4px); }
+  .gallery-item .thumb {
+    aspect-ratio: 16/10;
+    background: linear-gradient(135deg, var(--paper-2), #e3dcc6);
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .gallery-item .thumb::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(140deg, rgba(47,74,91,0.18), transparent 45%),
+      linear-gradient(320deg, rgba(181,138,71,0.18), transparent 45%);
+  }
+  .gallery-item span {
+    display: block;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  .faq-wrap {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--card);
+  }
+  .faq-item {
+    border-bottom: 1px dashed var(--line);
+  }
+  .faq-item:last-child {
+    border-bottom: none;
+  }
+  .faq-question {
+    padding: 16px 18px;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+  .faq-question strong {
+    color: var(--dai);
+  }
+  .faq-icon {
+    color: var(--gold);
+    font-weight: bold;
+    transition: transform 0.25s ease;
+  }
+  .faq-answer {
+    padding: 0 18px;
+    color: var(--ink-soft);
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+  }
+  .faq-item.open .faq-answer {
+    padding: 0 18px 16px;
+    max-height: 300px;
+  }
+  .faq-item.open .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .video-preview { margin-bottom: 36px; }
+  .bili-embed-wrap {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    background: var(--paper-2);
+  }
+  .bili-embed-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .video-tip {
+    margin-top: 14px;
+    color: var(--mute);
+    font-size: 13px;
+    text-align: center;
+    letter-spacing: 2px;
+  }
+
+  .course-block {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  .course-block p { color: var(--ink-soft); margin-bottom: 10px; }
+  .feature-list, .target-list { list-style: none; padding: 0; }
+  .feature-list li, .target-list li {
+    padding: 8px 0;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .feature-list li::before {
+    content: "";
+    width: 18px; height: 18px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, var(--dai), var(--gold));
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .catalog { padding-left: 20px; color: var(--ink-soft); }
+  .catalog li { padding: 6px 0; }
+
+  .course-buy {
+    background:
+      linear-gradient(135deg, rgba(47,74,91,0.92), rgba(181,138,71,0.82)),
+      var(--paper-2);
+    color: #fff;
+    border-radius: 22px;
+    padding: 34px;
+    text-align: center;
+    margin: 30px 0;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+  .course-buy h3 {
+    font-size: 22px;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+  }
+  .course-buy .info-row {
+    color: rgba(255,255,255,0.82);
+    margin: 6px 0;
+    letter-spacing: 2px;
+  }
+  .buy-btn {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 14px 34px;
+    background: #fff;
+    color: var(--dai);
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    letter-spacing: 4px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+    transition: transform 0.25s ease;
+    text-decoration: none;
+  }
+  .buy-btn:hover { transform: translateY(-3px); }
+
+  .notice {
+    border: 1px solid var(--line);
+    padding: 20px;
+    border-radius: 16px;
+    background: var(--card);
+    color: var(--ink-soft);
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+  .notice strong { color: var(--gold); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 34px;
+    align-items: center;
+  }
+  .about-avatar {
+    aspect-ratio: 1/1;
+    border-radius: 24px;
+    background:
+      linear-gradient(160deg, rgba(47,74,91,0.22), rgba(181,138,71,0.22)),
+      var(--paper-2);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .about-avatar::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px dashed var(--line);
+    border-radius: 20px;
+  }
+  .about-text p { color: var(--ink-soft); margin-bottom: 12px; }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .skill-tag {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--dai);
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .contact-card {
+    padding: 24px;
+    border-radius: 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .contact-card .icon {
+    width: 44px; height: 44px;
+    margin: 0 auto 12px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--dai), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 20px;
+  }
+  .contact-card strong {
+    display: block;
+    color: var(--ink);
+    margin-bottom: 4px;
+    letter-spacing: 2px;
+  }
+  .contact-card span {
+    color: var(--mute);
+    font-size: 13px;
+  }
+
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(27, 32, 38, 0.72);
+    align-items: center;
+    justify-content: center;
+    z-index: 99;
+  }
+  .lightbox img {
+    max-width: 88%;
+    max-height: 88%;
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.28);
+  }
+  .lightbox .close {
+    position: absolute;
+    top: 24px;
+    right: 30px;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.94);
+    color: var(--ink);
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 28px;
+    text-align: center;
+    color: var(--mute);
+    font-size: 13px;
+    background: rgba(251, 248, 241, 0.6);
+  }
+
+  @media (max-width: 900px) {
+    .course-list-grid { grid-template-columns: repeat(2, 1fr); }
+    .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-grid { grid-template-columns: 1fr; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 34px; }
+    .hero-buttons { justify-content:center; }
+  }
+  @media (max-width: 600px) {
+    nav { display: none; }
+    .mobile-menu-btn { display: block; }
+    .course-list-grid, .portfolio-grid, .gallery-grid, .contact-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 28px; }
+    .section { padding: 56px 18px; }
+    .course-block { padding: 22px 18px; }
+    .hero-buttons { justify-content:center; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="nav-bar">
+    <div class="nav-wrap">
+      <a href="#home" class="logo-mark">
+        <div class="logo-seal">景</div>
+        <div>
+          <div class="logo-text">景梵云机</div>
+          <div class="logo-sub">BINDING · CG · TECH</div>
+        </div>
+      </a>
+      <nav>
+        <a href="#home">首页</a>
+        <a href="#courses">课程</a>
+        <a href="#portfolio">作品集</a>
+        <a href="#about">关于</a>
+        <a href="#contact">联系</a>
+      </nav>
+      <span class="mobile-menu-btn">☰</span>
+    </div>
+    <div class="mobile-nav">
+      <a href="#home">首页</a>
+      <a href="#courses">课程</a>
+      <a href="#portfolio">作品集</a>
+      <a href="#about">关于</a>
+      <a href="#contact">联系</a>
+    </div>
+  </header>
+
+  <section class="section" id="home">
+    <div class="container hero-grid">
+      <div class="hero">
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          CLOUDRIG · 高阶绑定实训
+        </div>
+        <h1>突破绑定的<br/>边界<br/>
+          <em>三躯干 · 三头八臂</em>
+        </h1>
+        <p>
+          从骨骼规划、驱动器到权重修复，完整掌握复杂神话角色的绑定系统。
+          课程以原创神祇「景梵云机」为示范，聚焦技术逻辑与工程稳定性。
+        </p>
+      </div>
+
+      <div class="hero-panel-wrap">
+        <div class="hero-panel">
+		<img src="assets/course_lingchen.png" alt="景梵云机" style="width:100%;height:100%;object-fit:cover;opacity:1;">	
+        </div>
+        <div class="hero-buttons">
+          <a href="#courses" class="btn btn-primary">全部课程</a>
+          <a href="#portfolio" class="btn btn-ghost">浏览作品</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="courses">
+    <div class="container">
+      <h2 class="section-title">课程<span class="accent">列表</span></h2>
+      <p class="section-sub">COURSES</p>
+      <div class="course-list-grid">
+        <div class="course-card">
+          <div class="course-card-thumb">
+            <img src="assets/course_lingchen.png" alt="景梵云机" style="width:100%;height:100%;object-fit:cover;opacity:1;">
+          </div>
+          <div class="course-card-body">
+            <span class="course-tag">高阶绑定</span>
+            <h3>三躯干 · 三头八臂 法身全流程</h3>
+            <p>多躯干、多头多臂、驱动器形态切换实训</p>
+            <div class="course-meta">
+              <span class="course-level">难度：高阶</span>
+              <a href="#course-detail" class="btn btn-ghost">查看详情</a>
+            </div>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-card-thumb">
+            <img src="assets/course_basic.png" alt="基础绑定" style="width:100%;height:100%;object-fit:cover;opacity:1;">
+          </div>
+          <div class="course-card-body">
+            <span class="course-tag">入门</span>
+            <h3>CloudRig 人体绑定基础</h3>
+            <p>标准人形骨架、控制器、权重绘制入门</p>
+            <div class="course-meta">
+              <span class="course-level">难度：基础</span>
+              <a href="#" class="btn btn-ghost">查看详情</a>
+            </div>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-card-thumb">
+            <img src="assets/course_driver.png" alt="驱动器" style="width:100%;height:100%;object-fit:cover;opacity:1;">
+          </div>
+          <div class="course-card-body">
+            <span class="course-tag">进阶</span>
+            <h3>Blender 驱动器实战</h3>
+            <p>属性联动、形态开关、自动形变控制</p>
+            <div class="course-meta">
+              <span class="course-level">难度：进阶</span>
+              <a href="#" class="btn btn-ghost">查看详情</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="course-detail">
+    <div class="container">
+      <header class="course-header">
+        <h1>突破绑定极限｜<em>三躯干</em> · <em>三头八臂</em> 法身全流程</h1>
+        <p class="sub-title">CLOUDRIG · 高阶绑定实训 · 原创上古神祇 景梵云机</p>
+      </header>
+
+      <div class="course-banner">
+        <img src="assets/lingchen_cover.png" alt="景梵云机 三头八臂 课程封面" style="width:100%;height:100%;object-fit:cover;opacity:1;" />
+      </div>
+
+      <div class="course-block video-preview">
+        <h2 class="block-title">课程预告</h2>
+        <div class="bili-embed-wrap">
+          <iframe
+            src="https://player.bilibili.com/player.html?aid=XXXXXXX&cid=XXXXXXX&page=1"
+            scrolling="no"
+            border="0"
+            frameborder="no"
+            framespacing="0"
+            allowfullscreen="true">
+          </iframe>
+        </div>
+        <p class="video-tip">法身展开 · 骨骼联动 · 姿态测试动画</p>
+      </div>
+
+      <div class="course-block">
+        <h2 class="block-title">工程预览图集</h2>
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <div class="thumb"><img src="assets/lingchen_front.png" alt="景梵云机 正视图" style="width:100%;height:100%;object-fit:cover;opacity:1;"/></div>
+            <span>正面法相</span>
+          </div>
+          <div class="gallery-item">
+            <div class="thumb"><img src="assets/lingchen_side.png" alt="景梵云机 侧视图" style="width:100%;height:100%;object-fit:cover;opacity:1;"/></div>
+            <span>侧视纵深</span>
+          </div>
+          <div class="gallery-item">
+            <div class="thumb"><img src="assets/lingchen_back.png" alt="景梵云机 背视图" style="width:100%;height:100%;object-fit:cover;opacity:1;"/></div>
+            <span>后背纹样</span>
+          </div>
+          <div class="gallery-item">
+            <div class="thumb"><img src="assets/bone_setup.png" alt="骨骼架构" style="width:100%;height:100%;object-fit:cover;opacity:1;"/></div>
+            <span>骨骼层级</span>
+          </div>
+          <div class="gallery-item">
+            <div class="thumb"><img src="assets/driver_snap.png" alt="驱动器设置" style="width:100%;height:100%;object-fit:cover;opacity:1;"/></div>
+            <span>形态驱动器</span>
+          </div>
+          <div class="gallery-item">
+            <div class="thumb"><img src="assets/weight_paint.png" alt="权重绘制" style="width:100%;height:100%;object-fit:cover;opacity:1;"/></div>
+            <span>权重修复</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-block">
+        <h2 class="block-title">课程简介</h2>
+        <p>本课程为 Blender 高级绑定专项实训，演示原创上古神祇「景梵云机」。角色设定三独立躯干、三头、八臂法相，取传统神话“多臂法身”概念，为全新原创人设，并非改编影视 IP。</p>
+        <p>课程重心不在于美术建模渲染，而解决复杂绑定痛点：多躯干层级规划、多头独立控制、多肢体联动、驱动器切换、穿插权重修复、法身展开与收合动画。</p>
+        <p>适合有基础的绑定师、角色 TD、CG 爱好者，打通常规人体绑定之外的高阶难题。</p>
+      </div>
+
+      <div class="course-block">
+        <h2 class="block-title">课程核心亮点</h2>
+        <ul class="feature-list">
+          <li>三套独立躯干骨骼系统</li>
+          <li>三头分控联动，可统一转向亦可单独表情</li>
+          <li>八臂分配布局，FK / IK 切换</li>
+          <li>驱动器核心案例：法身展开 / 收归一体</li>
+          <li>多层躯体交界权重与形变修复</li>
+          <li>待机、施法、收化完整演示动画</li>
+        </ul>
+      </div>
+
+      <div class="course-block">
+        <h2 class="block-title">适合人群</h2>
+        <ul class="target-list">
+          <li>熟练基础 CloudRig，想进阶复杂角色绑定</li>
+          <li>角色 TD，制作多头多肢异形、神祇、怪物</li>
+          <li>玄幻、神话类 CG 角色制作者</li>
+          <li>想要学习驱动器形态切换效果</li>
+        </ul>
+      </div>
+
+      <div class="course-block">
+        <h2 class="block-title">课程目录</h2>
+        <ol class="catalog">
+          <li>前置准备 & 版权说明</li>
+          <li>骨骼总规划，命名与层级</li>
+          <li>CloudRig 基础骨架改造</li>
+          <li>头部系统搭建，联动 / 分离模式</li>
+          <li>八臂骨骼、控制器与 IK/FK</li>
+          <li>驱动器：法身变换开关</li>
+          <li>权重绘制，穿插区域修复</li>
+          <li>姿态测试、拉伸破面排查</li>
+          <li>综合动画演示</li>
+          <li>资产归档整理</li>
+        </ol>
+      </div>
+
+      <div class="course-block">
+        <h2 class="block-title">常见疑问</h2>
+        <div class="faq-wrap">
+          <div class="faq-item">
+            <div class="faq-question">
+              <strong>Q：这个角色是哪吒吗？</strong>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+              <p>A：不是。角色名为景梵云机，是独立原创上古神祇，仅借用传统神话多臂法身的通用概念，和现代影视角色无关。</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <strong>Q：学完能干什么？</strong>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+              <p>A：拥有制作多头、多躯干、多肢异形角色的绑定能力，举一反三做怪物、神兽、变身角色。</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <strong>Q：课程包含模型吗？</strong>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+              <p>A：可自选配套基础白模用于练习，不含高模渲染贴图资产，课程重点为绑定技术。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-buy">
+        <h3>获取课程</h3>
+        <div class="info-row">软件：Blender + CloudRig</div>
+        <div class="info-row">难度：高阶</div>
+        <a href="https://shturl.cc/15xVl" target="_blank" class="buy-btn">立即获取</a>
+      </div>
+
+      <div class="notice">
+        <strong>重要声明：</strong>
+        课程角色【景梵云机】为完全原创人设。“三头多臂法身”源自古代神话通用概念，本角色并非改编、复刻任何现代影视角色，与相关 IP 无任何关联。课程内容为技术教学，仅用于 CG 绑定学习。
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="portfolio">
+    <div class="container">
+      <h2 class="section-title">作品<span class="accent">集</span></h2>
+      <p class="section-sub">PORTFOLIO</p>
+      <div class="portfolio-grid">
+        <div class="portfolio-item">
+          <div class="thumb"><img src="assets/work_lingchen.png" alt="景梵云机" style="width:100%;height:100%;object-fit:cover;opacity:1;"/></div>
+          <div class="label">景梵云机 · 三头八臂 <span class="tag">RIGGING</span></div>
+        </div>
+        <div class="portfolio-item">
+          <div class="thumb"><img src="assets/work_monster.png" alt="异形生物" style="width:100%;height:100%;object-fit:cover;opacity:1;"/></div>
+          <div class="label">怪物角色绑定 <span class="tag">CREATURE</span></div>
+        </div>
+        <div class="portfolio-item">
+          <div class="thumb"><img src="assets/work_character.png" alt="人像" style="width:100%;height:100%;object-fit:cover;opacity:1;"/></div>
+          <div class="label">写实角色 <span class="tag">CHARACTER</span></div>
+        </div>
+        <div class="portfolio-item">
+          <div class="thumb"><img src="assets/work_animation.png" alt="动画测试" style="width:100%;height:100%;object-fit:cover;opacity:1;"/></div>
+          <div class="label">姿态动画 <span class="tag">ANIMATION</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section-title">关于<span class="accent">我</span></h2>
+      <p class="section-sub">ABOUT</p>
+      <div class="about-grid">
+        <div class="about-avatar">
+          <img src="assets/avatar.png" alt="头像" style="width:100%;height:100%;object-fit:cover;border-radius:24px;"/>
+        </div>
+        <div class="about-text">
+          <h3 class="block-title">CG 绑定创作者</h3>
+          <p>专注 Blender 角色绑定、控制器系统、驱动器、权重修复。喜欢制作玄幻神话角色，探索异形、多躯体变身角色的绑定方案。</p>
+          <p>做教程不只教步骤，更传递底层思路：层级规划、风险预判、调试思维。</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Blender</span>
+            <span class="skill-tag">CloudRig</span>
+            <span class="skill-tag">Rigging</span>
+            <span class="skill-tag">驱动器</span>
+            <span class="skill-tag">权重修复</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <h2 class="section-title">联系<span class="accent">我</span></h2>
+      <p class="section-sub">CONTACT</p>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="icon">B</div>
+          <strong>B 站</strong>
+          <span>账号名称</span>
+        </div>
+        <div class="contact-card">
+          <div class="icon">@</div>
+          <strong>邮箱</strong>
+          <span>example@xxx.com</span>
+        </div>
+        <div class="contact-card">
+          <div class="icon">D</div>
+          <strong>抖音</strong>
+          <span>账号 ID</span>
+        </div>
+        <div class="contact-card">
+          <div class="icon">✉</div>
+          <strong>合作咨询</strong>
+          <span>课程 / 项目 / 技术交流</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 景梵云机 版权所有 · 技术教学 · 原创角色设定</p>
+  </footer>
+
+</div>
+
+<div id="lightbox" class="lightbox">
+  <span class="close">&times;</span>
+  <img id="lightbox-img" src="" alt="" />
+</div>
+
+<script>
+  const menuBtn = document.querySelector(".mobile-menu-btn");
+  const mobileNav = document.querySelector(".mobile-nav");
+  menuBtn.addEventListener("click", () => {
+    mobileNav.style.display = mobileNav.style.display === "block" ? "none" : "block";
+  });
+
+  const faqItems = document.querySelectorAll(".faq-item");
+  faqItems.forEach(item => {
+    const question = item.querySelector(".faq-question");
+    const icon = item.querySelector(".faq-icon");
+    question.addEventListener("click", () => {
+      item.classList.toggle("open");
+      icon.innerText = item.classList.contains("open") ? "−" : "+";
+    });
+  });
+
+  const lightbox = document.getElementById("lightbox");
+  const lightImg = document.getElementById("lightbox-img");
+  const closeBtn = document.querySelector(".close");
+  document.querySelectorAll(".gallery-item img, .portfolio-item img").forEach(img => {
+    img.addEventListener("click", () => {
+      lightbox.style.display = "flex";
+      lightImg.src = img.src;
+    });
+  });
+  closeBtn.addEventListener("click", () => lightbox.style.display = "none");
+  lightbox.addEventListener("click", e => {
+    if (e.target === lightbox) lightbox.style.display = "none";
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener("click", function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute("href"));
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        mobileNav.style.display = "none";
+      }
+    });
+  });
+</script>
+</body>
+</html>
