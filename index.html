@@ -369,20 +369,20 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;backgro
   .hero-photo{order:-1}
   .hero-photo .photo-placeholder{max-width:320px}
   .pain-grid,.about-grid,.enroll-grid,.author-grid{grid-template-columns:1fr;gap:36px}
-  .modules-grid,.audience-grid,.pricing-grid{grid-template-columns:1fr 1fr}
-  .works-grid{grid-template-columns:repeat(2,1fr)}
+  .audience-grid,.pricing-grid{grid-template-columns:1fr 1fr}
+  .works-grid{grid-template-columns:repeat(3,1fr)}
   .photo-placeholder{max-width:260px}
+	
 }
-	/* 课程核心模块网格 */
-.core-modules-grid {
+/* 课程核心模块网格 */
+.modules-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(260px, 3fr));
   gap: 2rem;
 }
-
 /* 手机端：三列 + 缩小 */
 @media (max-width: 768px) {
-  .core-modules-grid {
+  .modules-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 0.8rem;
   }
@@ -399,14 +399,13 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;backgro
     margin-top: 0.4rem;
   }
 }
-	
 @media (max-width:600px){
   .hero{padding:56px 0 64px}
   .section{padding:62px 0}
   #modules{padding:58px 0 62px}
   .works{padding:58px 0}
   .nav-links{display:none}
-  .modules-grid,.audience-grid,.pricing-grid{grid-template-columns:1fr}
+  .modules-grid,.audience-grid,.pricing-grid{grid-template-columns:3fr}
   .works-grid{gap:12px}
   .claim{padding:34px 26px}
   .hero-actions .btn,.cta-actions .btn{width:100%;justify-content:center}
@@ -418,6 +417,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;backgro
   .vp-play svg{width:26px;height:26px}
   .vp-title{font-size:18px}
 }
+
 /* 集中配置：动态图片 */
 .hero-photo .hero-img{display:block;width:100%;max-width:420px;aspect-ratio:1/1;object-fit:cover;margin:0 auto;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow)}
 .author-photo .author-img{display:block;width:100%;max-width:340px;aspect-ratio:1/1;object-fit:cover;margin:0 auto;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow)}
@@ -1033,7 +1033,7 @@ const updateLog = [
 // 日志渲染控制
 const logListEl = document.getElementById("logList");
 const logToggleBtn = document.getElementById("logToggleBtn");
-const SHOW_DEFAULT = 5;
+const SHOW_DEFAULT = 3;
 let logExpanded = false;
 
 function renderLog() {
