@@ -159,6 +159,70 @@ nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 84%,
 .aud-card h3{font-size:18px;font-weight:700;margin-bottom:10px;letter-spacing:.04em}
 .aud-card p{font-size:14px;color:var(--ink-soft)}
 
+/* 折叠面板 */
+.faq-section {
+  margin: 5rem auto;
+  max-width: 1100px;
+  padding: 0 1.2rem;
+}
+
+.faq-section h2 {
+  font-size: 1.8rem;
+  color: #333;
+  margin-bottom: 2rem;
+}
+
+.faq-container {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fffaf3;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+.faq-item {
+  border-bottom: 1px solid #f2e8d9;
+}
+.faq-item:last-child {
+  border-bottom: none;
+}
+
+.faq-toggle {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 1.2rem 1.4rem;
+  text-align: left;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.faq-icon {
+  transition: transform 0.25s ease;
+}
+.faq-item.active .faq-icon {
+  transform: rotate(180deg);
+}
+
+.faq-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.32s ease;
+  padding: 0 1.4rem;
+}
+.faq-item.active .faq-content {
+  max-height: 300px;
+  padding: 0 1.4rem 1.2rem;
+}
+.faq-content p {
+  color: #555;
+  line-height: 1.6;
+}
+
 /* 价格 */
 .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
 .price-card{position:relative;padding:38px 30px 30px;border:1px solid var(--line);border-radius:18px;background:var(--card);display:flex;flex-direction:column;transition:transform .32s,box-shadow .32s}
@@ -216,6 +280,57 @@ nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 84%,
 .cta p{color:var(--ink-soft);font-size:15.5px;margin-bottom:38px}
 .cta-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:16px}
 
+/* 更新日志 */
+.log-section {
+  margin: 5rem auto;
+  max-width: 1100px;
+  padding: 0 1.2rem;
+}
+.log-section h2 {
+  font-size: 1.8rem;
+  color: #333;
+  margin-bottom: 1.6rem;
+}
+.log-wrap {
+  background: #fffaf3;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  overflow: hidden;
+}
+.log-list {
+  padding: 1.4rem;
+}
+.log-item {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid #f2e8d9;
+}
+.log-item:last-child {
+  border-bottom: none;
+}
+.log-date {
+  font-weight: 600;
+  color: #c28b4e;
+  font-size: 0.95rem;
+}
+.log-text {
+  color: #555;
+  margin-top: 0.3rem;
+  line-height: 1.6;
+}
+.log-toggle-btn {
+  width: 100%;
+  border: none;
+  background: #f7e9d7;
+  padding: 1rem;
+  font-size: 1rem;
+  color: #444;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.log-toggle-btn:hover {
+  background: #f0d9bd;
+}
+
 /* 关于作者 */
 .author{padding:88px 0;background:var(--bg-soft);border-top:1px solid var(--line)}
 .author-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
@@ -252,6 +367,33 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;backgro
   .works-grid{grid-template-columns:repeat(2,1fr)}
   .photo-placeholder{max-width:260px}
 }
+	/* 课程核心模块网格 */
+.core-modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+/* 手机端：三列 + 缩小 */
+@media (max-width: 768px) {
+  .core-modules-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+  }
+  .module-card {
+    padding: 0.6rem;
+  }
+  .module-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 8px;
+  }
+  .module-card p {
+    font-size: 0.78rem;
+    margin-top: 0.4rem;
+  }
+}
+	
 @media (max-width:600px){
   .hero{padding:56px 0 64px}
   .section{padding:62px 0}
@@ -590,6 +732,48 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;backgro
   </div>
 </section>
 
+<!-- 折叠面板区域 -->
+<section class="faq-section">
+  <h2>常见问题</h2>
+  <div class="faq-container">
+    <div class="faq-item">
+      <button class="faq-toggle">
+        <span>这门课程适合什么人？</span>
+        <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+      <div class="faq-content">
+        <p>适合想学习 Blender 高级角色骨骼绑定、CloudRig、三头八臂角色制作的创作者。</p >
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-toggle">
+        <span>需要什么基础？</span>
+        <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+      <div class="faq-content">
+        <p>了解基础 Blender 操作，懂一点骨骼基础会更轻松。</p >
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-toggle">
+        <span>学完能做到什么？</span>
+        <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+      <div class="faq-content">
+        <p>掌握 CloudRig 高级绑定，制作复杂多臂角色，甚至给 AI 生成三维角色做可控骨骼。</p >
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 课程方案 / 价格 -->
 <section id="pricing">
   <div class="wrap">
@@ -726,6 +910,14 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;backgro
   </div>
 </section>
 
+<!-- 更新日志 -->
+<section class="log-section">
+  <h2>更新日志</h2>
+  <div class="log-wrap">
+    <div class="log-list" id="logList"></div>
+    <button class="log-toggle-btn" id="logToggleBtn">展开全部日志</button>
+  </div>
+</section>
 <!-- 关于作者 -->
 <section class="author" id="author">
   <div class="wrap author-grid">
@@ -770,6 +962,16 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;backgro
    moduleImages 按 01→12 顺序对应 12 个模块，建议正方形 1:1（如 800×800）。
    改完保存、刷新网页即生效，无需改动下面的代码。
    ============================================================ */
+	
+// 折叠面板=============================================
+document.querySelectorAll('.faq-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const parent = btn.closest('.faq-item');
+    parent.classList.toggle('active');
+  })
+})
+	
+//	更新日志===============================================
 const SITE_CONFIG = {
   brandName: "灵宇云机",
   bvId: "BV1R14y1f78V",          // B站视频编号：链接 /video/ 后面那一串
@@ -790,6 +992,69 @@ const SITE_CONFIG = {
     "assets/modules/module-10.jpg", "assets/modules/module-11.jpg", "assets/modules/module-12.jpg"
   ]
 };
+// 更新日志数组，以后在这里加新条目就行
+const updateLog = [
+  {
+    date: "2026-12-12",
+    content: "首页重构，全部图片改为本地 assets 文件夹资源，方便离线与 GitHub Pages 部署。"
+  },
+  {
+    date: "2026-12-12",
+    content: "课程核心模块升级，手机端改为三列布局，卡片整体缩小。"
+  },
+  {
+    date: "2026-12-12",
+    content: "增加 FAQ 折叠面板，可自由新增问答条目，自带平滑动画。"
+  },
+  {
+    date: "2026-12-12",
+    content: "B站视频设置：关闭自动播放，点击播放，移除悬停外链跳转。"
+  },
+  {
+    date: "2026-12-12",
+    content: "课程模块扩充至 12 个，全部使用正方形占位图，图片路径统一配置。"
+  },
+  {
+    date: "2026-12-13",
+    content: "新增更新日志模块，默认只显示 5 条，支持一键展开全部日志。"
+  },
+  {
+    date: "2026-12-14",
+    content: "后续可以直接在数组追加记录，不用修改页面结构。"
+  }
+];
+
+// 日志渲染控制
+const logListEl = document.getElementById("logList");
+const logToggleBtn = document.getElementById("logToggleBtn");
+const SHOW_DEFAULT = 5;
+let logExpanded = false;
+
+function renderLog() {
+  const renderItems = logExpanded ? updateLog : updateLog.slice(0, SHOW_DEFAULT);
+  logListEl.innerHTML = "";
+  renderItems.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "log-item";
+    div.innerHTML = `
+      <div class="log-date">${item.date}</div>
+      <div class="log-text">${item.content}</div>
+    `;
+    logListEl.appendChild(div);
+  });
+  logToggleBtn.innerText = logExpanded ? "收起日志" : "展开全部日志";
+}
+
+logToggleBtn.addEventListener("click", () => {
+  logExpanded = !logExpanded;
+  renderLog();
+});
+
+renderLog();
+//更新日志===============================================
+	
+	
+	
 /* ===================== 配置区结束（以下代码一般不用改） ===================== */
 
 (function(){
